@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SevaSangam — Disaster Relief & Resource Coordination Portal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-hands-holding-child logo-icon"></i>
+                <h1>SevaSangam</h1>
+                <span class="badge">Relief Hub</span>
+            </div>
+            <div class="access-toggle">
+                <button class="toggle-btn active" id="btn-citizen" onclick="switchTab('citizen')">
+                    <i class="fa-solid fa-user-shield"></i> Citizen Access
+                </button>
+                <button class="toggle-btn" id="btn-ngo" onclick="switchTab('ngo')">
+                    <i class="fa-solid fa-building-ngo"></i> NGO Member Access
+                </button>
+            </div>
+        </header>
+
+        <!-- Citizen Section -->
+        <section id="section-citizen" class="portal-section active">
+            <div class="grid-2">
+                <!-- Left: Emergency + Seva AI -->
+                <div class="glass-card">
+                    <h2><i class="fa-solid fa-triangle-exclamation text-alert"></i> Emergency Services & Help</h2>
+                    <div class="contacts-grid">
+                        <div class="contact-card">
+                            <span class="contact-num">1078</span>
+                            <span class="contact-label">NDMA Helpline</span>
+                        </div>
+                        <div class="contact-card">
+                            <span class="contact-num">108</span>
+                            <span class="contact-label">Disaster Command</span>
+                        </div>
+                        <div class="contact-card">
+                            <span class="contact-num">102 / 101</span>
+                            <span class="contact-label">Ambulance / Fire</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <h3><i class="fa-solid fa-robot text-neon"></i> Seva AI Disaster Advisor</h3>
+                        <p class="chat-desc">Ask how to stay safe, get precautions, or clarify help status.</p>
+                        <div class="chat-messages" id="chat-box">
+                            <div class="message bot-msg">
+                                <strong>Seva AI:</strong> Namaste! I am Seva AI. How can I guide you on safety, precautions, or relief efforts today?
+                            </div>
+                        </div>
+                        <div class="chat-input-wrapper">
+                            <input type="text" id="chat-input" placeholder="Type safety questions (e.g. flood precautions)..." onkeypress="handleChatKey(event)">
+                            <button id="send-chat-btn" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Ask for Help Form -->
+                <div class="glass-card">
+                    <h2><i class="fa-solid fa-truck-ramp-box text-safe"></i> Request Immediate Relief</h2>
+                    <p class="form-desc">Provide your location coordinates to notify nearby NGO networks.</p>
+                    
+                    <form id="help-request-form" onsubmit="submitHelpRequest(event)">
+                        <div class="form-group">
+                            <label for="help-name">Your Full Name</label>
+                            <input type="text" id="help-name" required placeholder="e.g. Ramesh Kumar">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="help-phone">Contact Number (Mobile)</label>
+                            <input type="tel" id="help-phone" required placeholder="e.g. 9876543210">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="help-lat">Latitude</label>
+                                <input type="number" step="any" id="help-lat" required readonly placeholder="Click Fetch Location">
+                            </div>
+                            <div class="form-group">
+                                <label for="help-lng">Longitude</label>
+                                <input type="number" step="any" id="help-lng" required readonly placeholder="Click Fetch Location">
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-secondary" onclick="fetchCoordinates()">
+                            <i class="fa-solid fa-location-crosshairs"></i> Get Current Coordinates
+                        </button>
+                        <span id="loc-status" class="status-msg"></span>
+
+                        <div class="form-group mt-3">
+                            <label for="help-items">Relief Items Needed</label>
+                            <select id="help-items" required>
+                                <option value="" disabled selected>Select priority supplies...</option>
+                                <option value="Food & Water">Food & Water</option>
+                                <option value="Baby Formula & Feed">Baby Formula & Feed</option>
+                                <option value="Basic Medicines / First Aid">Basic Medicines / First Aid</option>
+                                <option value="Multiple (All Above)">Multiple (All Above)</option>
+                                <option value="Blankets & Shelter Kits">Blankets & Shelter Kits</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="help-desc">Additional Details / Emergency Needs</label>
+                            <textarea id="help-desc" rows="3" placeholder="Describe your situation (e.g. Water logging, 3 members trapped)..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-100">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Rescue Request
+                        </button>
+                    </form>
+
+                    <!-- Verification Confirmation overlay -->
+                    <div id="verify-overlay" class="overlay-modal">
+                        <div class="overlay-content">
+                            <h3><i class="fa-solid fa-clipboard-check text-neon"></i> Verify Help Request</h3>
+                            <div id="verify-details"></div>
+                            <p class="verify-instructions">Please confirm your request is correct to alert NGOs.</p>
+                            <div class="overlay-buttons">
+                                <button class="btn-primary" onclick="confirmVerification('YES')">Confirm Submission</button>
+                                <button class="btn-danger" onclick="confirmVerification('NO')">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NGO Section -->
+        <section id="section-ngo" class="portal-section">
+            <div class="grid-2">
+                <!-- Left: NGO Directory & Network -->
+                <div class="glass-card">
+                    <h2><i class="fa-solid fa-circle-nodes text-neon"></i> Registered NGO Network Directory</h2>
+                    <p class="section-desc">Active relief operations hubs currently online.</p>
+                    <div class="ngo-list" id="ngo-directory">
+                        <!-- Loaded dynamically -->
+                        <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Loading directory...</div>
+                    </div>
+                </div>
+
+                <!-- Right: Relief Inventory Manager -->
+                <div class="glass-card">
+                    <h2><i class="fa-solid fa-boxes-stacked text-safe"></i> Relief Supplies Inventory Manager</h2>
+                    <p class="section-desc">Track and update stock counts for food, baby formula, and medicines.</p>
+                    
+                    <div class="inventory-table-wrapper">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>NGO Partner</th>
+                                    <th>Item Name</th>
+                                    <th>Stock Level</th>
+                                    <th>Quick Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-list">
+                                <!-- Loaded dynamically -->
+                                <tr>
+                                    <td colspan="4" class="text-center"><i class="fa-solid fa-spinner fa-spin"></i> Loading inventory data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Quick Update Box -->
+                    <div class="update-box">
+                        <h3><i class="fa-solid fa-pen-to-square"></i> Fast Inventory Update</h3>
+                        <form id="inventory-update-form" onsubmit="updateInventory(event)">
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label>Select NGO</label>
+                                    <select id="update-ngo" required>
+                                        <option value="Mumbai Relief Foundation">Mumbai Relief Foundation</option>
+                                        <option value="Caring Hearts India">Caring Hearts India</option>
+                                        <option value="Seva NGO Hub">Seva NGO Hub</option>
+                                    </select>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label>Item</label>
+                                    <select id="update-item" required>
+                                        <option value="food">Food</option>
+                                        <option value="water">Water</option>
+                                        <option value="baby_formula">Baby Formula</option>
+                                        <option value="medicine">Medicine</option>
+                                    </select>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label>New Count</label>
+                                    <input type="number" id="update-qty" required min="0" value="100">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary mt-2 w-100">Update Stock Level</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Width: Active Help Requests -->
+            <div class="glass-card mt-4">
+                <h2><i class="fa-solid fa-map-pin text-alert"></i> Active Citizen Rescue & Help Requests</h2>
+                <p class="section-desc">Latest coordination beacons submitted by citizens awaiting rescue or supplies.</p>
+                <div class="requests-table-wrapper">
+                    <table class="requests-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Contact Number</th>
+                                <th>Coordinates</th>
+                                <th>Items Needed</th>
+                                <th>Details</th>
+                                <th>Registered At</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="citizen-requests-list">
+                            <!-- Loaded dynamically -->
+                            <tr>
+                                <td colspan="8" class="text-center"><i class="fa-solid fa-spinner fa-spin"></i> Loading help requests...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 SevaSangam. Empowering Relief Teams and Protecting Communities.</p>
+        </footer>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>

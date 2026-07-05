@@ -1,0 +1,37 @@
+[0:00 — HOOK]
+During natural disasters like monsoons and floods, rescue and resource coordination are slowed down by fragmented communication channels. Victims struggle to submit coordinates, and NGOs struggle to coordinate supply counts, resulting in critical delays.
+
+[0:20 — WHAT IT IS]
+To bridge this gap, I built SevaSangam, a secure and unified coordination portal for disaster relief. Developed under the Agents for Good track using Google's Agent Development Kit, it connects citizens and NGOs in one real-time workspace.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+SevaSangam acts as a digital bridge, combining emergency contacts, automated disaster advice, coordinate-based rescue beacons, and shared supply inventory management.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through our technical architecture. (pause)
+Every request begins at the START node and is filtered by our Security Checkpoint. (pause)
+Clean chat queries route to the Orchestrator, which delegates to either Seva AI for safety advice or the Inventory Coordinator for supply directories. (pause)
+Seva AI utilizes MCP tools to fetch emergency helplines, while the Inventory Coordinator uses MCP tools to list or update database stock. (pause)
+If a citizen requests rescue help, the security node routes to the Verification Node, which triggers a Human-in-the-Loop check to confirm coordinates before committing to the SQLite database. (pause)
+All paths eventually converge on the Final Output node to format response cards for our UI.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see it in action! (pause)
+First, as a citizen, I'll ask Seva AI: "What precautions should I take during a flood?"
+(pause)
+Notice the structured safety advice returned instantly. (pause)
+Next, I'll request immediate rescue help by clicking "Get Current Coordinates" and requesting "Food and Water".
+(pause)
+Before committing the request, the portal prompts a verification popup, showing our Human-in-the-Loop workflow. Clicking confirm registers the request in the database and updates the NGO requests table. (pause)
+Finally, switching to the NGO dashboard, I can select an NGO and modify supply levels. The stock update is committed to our SQLite database, and the stock table updates in real-time.
+
+[3:00 — SECURITY & MCP]
+To protect user privacy, our Security Checkpoint scrubs mobile numbers and email addresses in all text logs and writes structured JSON logs. (pause)
+Our local stdio MCP server exposes 4 tools that link our LLM specialist agents to SQLite database tables, allowing them to look up emergency numbers, registered NGOs, and supply inventories safely.
+
+[3:30 — IMPACT / CLOSE]
+SevaSangam ensures immediate coordination, keeps logs clean of PII, and allows NGOs to share inventories instead of operating in silos. (pause)
+By automating coordination, SevaSangam empowers responders and saves lives during critical emergencies. Thank you.
