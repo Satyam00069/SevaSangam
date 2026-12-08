@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aura-bg: #101410;
+  --aura-surface: #1b211b;
+  --aura-surface-elevated: #232b23;
+  --aura-primary: #b9f34a;
+  --aura-text: #f5f7f2;
+  --aura-muted: #8b9588;
+  --aura-success: #35c98a;
+  --aura-warning: #ffbd59;
+  --aura-error: #ff6868;
+  --aura-radius-control: 12px;
+  --aura-radius-card: 14px;
+  --aura-radius-panel: 16px;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--aura-bg);
+    color: var(--aura-text);
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--aura-bg);
+    color: var(--aura-text);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--aura-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .aura-card {
+    @apply rounded-card border border-border bg-surface shadow-card;
+  }
+
+  .aura-panel {
+    @apply rounded-panel border border-border bg-surface shadow-card;
+  }
+
+  .aura-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-primary px-4 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .aura-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control border border-border-strong bg-surface-elevated px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-primary/40 hover:bg-surface-elevated/80 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .aura-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-elevated hover:text-text disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .aura-input {
+    @apply w-full rounded-control border border-border-strong bg-surface-subtle px-3.5 py-2.5 text-sm text-text placeholder:text-muted/70 transition-colors focus:border-primary focus:outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
